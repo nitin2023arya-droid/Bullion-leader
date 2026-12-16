@@ -1,0 +1,15 @@
+BUILD FROM YOUR ANDROID PHONE — SIMPLE ZIP METHOD
+
+A. Create an empty repository at https://github.com (do not add README/license).
+B. In the repository tap Add file -> Upload files and upload this ZIP file itself, named:
+   Billion-Ledger-Android-GitHub-Actions.zip
+C. Tap Add file -> Create new file.
+D. Enter this exact file path:
+   .github/workflows/android.yml
+E. Open GITHUB-WORKFLOW-COPY.txt from the downloaded/extracted package, copy ALL its text, and paste it into the GitHub editor.
+F. Commit the new workflow file to the main branch.
+G. Open Actions -> Build Billion Ledger APK. If asked, enable Actions.
+H. Wait for the green success check. Open the run -> Artifacts -> Billion-Ledger-APK.
+I. Download and extract the artifact ZIP, then install app-debug.apk.
+
+The workflow automatically extracts the uploaded source ZIP before compiling.

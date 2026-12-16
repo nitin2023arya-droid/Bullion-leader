@@ -1,0 +1,12 @@
+{
+  "appId": "com.billion.ledger",
+  "appName": "Billion Ledger",
+  "webDir": "dist",
+  "plugins": {
+    "SystemBars": {
+      "insetsHandling": "css",
+      "initialViewportFitValueHint": "cover",
+      "hidden": false
+    }
+  }
+}

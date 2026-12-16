@@ -1,0 +1,87 @@
+name: Build Billion Ledger APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    name: Build Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find or extract the app source
+        shell: bash
+        run: |
+          if [ -f package.json ]; then
+            APP_DIR="."
+          elif [ -f Billion-Ledger-Android-GitHub-Actions.zip ]; then
+            mkdir -p _android_source
+            unzip -q Billion-Ledger-Android-GitHub-Actions.zip -d _android_source
+            APP_DIR="_android_source/billion-ledger-android"
+          else
+            echo "Cannot find package.json or Billion-Ledger-Android-GitHub-Actions.zip"
+            exit 1
+          fi
+          if [ ! -f "$APP_DIR/package.json" ]; then
+            echo "Project package.json was not found in $APP_DIR"
+            exit 1
+          fi
+          echo "APP_DIR=$APP_DIR" >> "$GITHUB_ENV"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Set up Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK platform
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+
+      - name: Install JavaScript dependencies
+        working-directory: ${{ env.APP_DIR }}
+        run: npm install
+
+      - name: Build offline web application
+        working-directory: ${{ env.APP_DIR }}
+        run: npm run build
+
+      - name: Generate Android project
+        working-directory: ${{ env.APP_DIR }}
+        run: npx cap add android
+
+      - name: Copy web assets and native plugins
+        working-directory: ${{ env.APP_DIR }}
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: ${{ env.APP_DIR }}/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Billion-Ledger-APK
+          path: ${{ env.APP_DIR }}/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

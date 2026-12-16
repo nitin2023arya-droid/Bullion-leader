@@ -1,0 +1,22 @@
+{
+  "name": "billion-ledger-android",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline Android wrapper for Billion Ledger",
+  "scripts": {
+    "build": "vite build",
+    "cap:add:android": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/share": "^8.0.3",
+    "html2pdf.js": "^0.14.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "vite": "^7.2.2"
+  }
+}
