@@ -1,6 +1,6 @@
 {
-  "appId": "com.billion.ledger",
-  "appName": "Billion Ledger",
+  "appId": "com.bullion.ledger",
+  "appName": "Bullion Ledger",
   "webDir": "dist",
   "plugins": {
     "SystemBars": {
