@@ -15,11 +15,21 @@
   --danger:#e04b4b;
   --radius:14px;
   --radius-sm:10px;
+
+  /* safe-area insets — 0 when browser UI is not edge-to-edge */
+  --sat: env(safe-area-inset-top, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+
+  color-scheme: dark;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{height:100%}
+html{height:100%;background:var(--bg)}
 body{
   margin:0;background:var(--bg);color:var(--text);
+  min-height:100%;
+  min-height:100dvh;
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:15px;line-height:1.4;overscroll-behavior-y:contain;
 }
