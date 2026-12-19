@@ -151,8 +151,12 @@
   border:1px solid rgba(255,93,93,.28);
 }
 
-/* toast */
-#toast-root{position:fixed;left:0;right:0;bottom:24px;z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none}
+/* toast — clears bottom navigation bar */
+#toast-root{
+  position:fixed;left:0;right:0;
+  bottom:calc(24px + var(--sab));
+  z-index:200;display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+}
 .toast{
   background:var(--surface-3);border:1px solid var(--line);color:var(--text);
   padding:10px 18px;border-radius:999px;font-size:13px;font-weight:600;
@@ -162,3 +166,19 @@
 .toast.err{border-color:rgba(255,93,93,.5);color:#ffb0b0}
 .toast.ok{border-color:rgba(49,199,106,.5);color:#9bf0bd}
 @keyframes toastIn{from{transform:translateY(12px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* narrow phone refinements */
+@media (max-width:360px){
+  .btn-icon{width:32px;height:32px;font-size:14px;border-radius:9px}
+  .btn-primary.sm{padding:7px 9px;font-size:11.5px}
+  .btn-ghost,.btn-danger,.btn-primary{padding:10px 12px;font-size:12.5px}
+  .cust-card{padding:11px 12px}
+  .bal-card{margin:0 12px;padding:4px 12px 9px}
+  .entry-card,.sauda-card{padding:11px 11px}
+  .entry-totals{gap:5px}
+  .entry-totals>div{min-width:70px;padding:5px 6px;font-size:10.5px}
+  .sauda-actions{gap:5px}
+  .sauda-actions button{padding:8px 3px;font-size:11px}
+  .entry-actions button{padding:7px 3px;font-size:11px}
+  .toast{font-size:12px;padding:9px 15px}
+}
