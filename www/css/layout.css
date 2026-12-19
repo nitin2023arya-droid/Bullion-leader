@@ -1,9 +1,17 @@
 /* ============ layout.css ============ */
-#app{max-width:520px;margin:0 auto;min-height:100vh;padding-bottom:90px;position:relative}
+#app{
+  max-width:520px;margin:0 auto;
+  min-height:100vh;
+  min-height:100dvh;
+  padding-bottom:calc(90px + var(--sab));
+  position:relative;
+}
 
 .appbar{
   position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:8px;
-  padding:12px 14px;background:rgba(14,16,20,.94);
+  padding:12px 14px;
+  padding-top:calc(12px + var(--sat));
+  background:rgba(14,16,20,.94);
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line);
 }
@@ -53,7 +61,9 @@
 .modal-wrap{position:fixed;inset:0;z-index:100;display:flex;align-items:flex-end;justify-content:center}
 .modal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(2px)}
 .modal{
-  position:relative;width:100%;max-width:520px;max-height:92vh;
+  position:relative;width:100%;max-width:520px;
+  max-height:92vh;
+  max-height:calc(100dvh - var(--sat) - 12px);
   background:var(--surface);border-radius:18px 18px 0 0;
   border:1px solid var(--line);border-bottom:none;
   display:flex;flex-direction:column;
@@ -65,11 +75,45 @@
   border-bottom:1px solid var(--line);flex:0 0 auto;
 }
 .modal-head h3{font-size:15px;font-weight:700;flex:1}
-.modal-body{overflow-y:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch}
+.modal-body{
+  overflow-y:auto;
+  padding:14px 16px calc(20px + var(--sab));
+  -webkit-overflow-scrolling:touch;
+}
 .modal-foot{
   flex:0 0 auto;
-  padding:12px 16px 20px;
+  padding:12px 16px calc(20px + var(--sab));
   border-top:1px solid var(--line);
   background:var(--surface);
 }
 body.modal-open{overflow:hidden}
+
+/* phone-width safe-area left/right */
+@media (max-width:540px){
+  #app{
+    padding-left:var(--sal);
+    padding-right:var(--sar);
+  }
+}
+
+/* narrow phone refinements */
+@media (max-width:360px){
+  .appbar{
+    gap:6px;
+    padding:10px 10px;
+    padding-top:calc(10px + var(--sat));
+  }
+  .appbar h1{font-size:15px;max-width:42vw}
+  .brand-sub{display:none}
+  .section{padding:10px 12px 4px}
+  .tabs{padding:8px 12px;gap:5px}
+  .tab{padding:7px 11px;font-size:12px}
+  .list{padding:0 12px 16px;gap:9px}
+  .empty{padding:44px 20px;font-size:13px}
+  .action-grid{padding:10px 12px;gap:8px}
+  .action-btn{padding:12px 8px;font-size:12.5px;gap:7px}
+  .action-btn span{font-size:15px}
+  .modal-head{padding:12px 14px}
+  .modal-body{padding-left:12px;padding-right:12px}
+  .modal-foot{padding-left:12px;padding-right:12px}
+}
