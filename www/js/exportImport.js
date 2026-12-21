@@ -10,20 +10,31 @@ App.ExportImport = (function () {
     document.getElementById('import-file').addEventListener('change', importData);
   }
 
-  function exportData() {
+  async function exportData() {
     try {
       const json = S.exportJSON();
+      const filename = 'bullion-ledger-' + U.todayISO() + '.json';
+
+      // On Android, use the native share sheet so the user can choose
+      // where to save or send the backup. Keep browser download as fallback.
+      if (window.NativeBridge && window.NativeBridge.isNative) {
+        await window.NativeBridge.shareTextFile(filename, json, 'application/json');
+        U.toast('Backup ready to share', 'ok');
+        return;
+      }
+
       const blob = new Blob([json], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = 'billion-ledger-' + U.todayISO() + '.json';
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
       U.toast('Backup exported', 'ok');
     } catch (e) {
+      console.error('JSON export failed:', e);
       U.toast('Export failed', 'err');
     }
   }
