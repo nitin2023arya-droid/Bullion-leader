@@ -19,7 +19,7 @@ async function shareTextFile(filename, contents, mimeType = 'application/json') 
   });
   await Share.share({
     title: filename,
-    text: 'Billion Ledger backup',
+    text: 'Bullion Ledger backup',
     files: [saved.uri],
     dialogTitle: 'Export backup'
   });
